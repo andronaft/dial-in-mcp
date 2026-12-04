@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andronaft/dial-in-mcp",
+  "title": "Dial In: espresso dial-in assistant",
+  "description": "Espresso dial-in advice (sour/bitter → next grind), brew ratio, pour-over recipes, bean freshness.",
+  "version": "0.1.0",
+  "websiteUrl": "https://zhukovskyi.space/apps/dial-in/",
+  "repository": {
+    "url": "https://github.com/andronaft/dial-in-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zhukovskyi.space/dial-in/mcp"
+    }
+  ]
+}
