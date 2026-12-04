@@ -21,6 +21,11 @@ from . import core as c
 from .links import AppLinks, WEBSITE_URL, app_links
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _ro(title: str) -> ToolAnnotations:
+    """READ_ONLY with the tool's title: directories (Claude's) read annotations.title."""
+    return READ_ONLY.model_copy(update={"title": title})
 CAVEAT = "A starting point from common barista practice, not a rule: your taste decides."
 
 server = MCPServer(
@@ -90,7 +95,7 @@ def _label(kind: dict, code: str) -> Label:
     return Label(code=code, label=kind[code])
 
 
-@server.tool(title="Dial in an espresso shot: what to change next", annotations=READ_ONLY)
+@server.tool(title="Dial in an espresso shot: what to change next", annotations=_ro("Dial in an espresso shot: what to change next"))
 def advise_next_espresso_shot(
     dose_g: float = Field(ge=3, le=40, allow_inf_nan=False, description="Dry coffee in the basket, g"),
     yield_g: float = Field(ge=1, le=200, allow_inf_nan=False, description="Liquid espresso in the cup, g"),
@@ -185,7 +190,7 @@ class RatioResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Espresso brew ratio, yield and shot style", annotations=READ_ONLY)
+@server.tool(title="Espresso brew ratio, yield and shot style", annotations=_ro("Espresso brew ratio, yield and shot style"))
 def calculate_espresso_ratio(
     dose_g: float | None = Field(None, ge=3, le=40, allow_inf_nan=False, description="Dry coffee in, g"),
     yield_g: float | None = Field(None, ge=1, le=200, allow_inf_nan=False, description="Liquid espresso out, g"),
@@ -256,7 +261,7 @@ class BrewRecipe(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Pour-over recipe scaled to your dose", annotations=READ_ONLY)
+@server.tool(title="Pour-over recipe scaled to your dose", annotations=_ro("Pour-over recipe scaled to your dose"))
 def scale_pour_over_recipe(
     method: Literal["v60", "kalita", "chemex", "aeropress", "french_press"] = Field(
         description="Brewer: Hario V60, Kalita Wave, Chemex, AeroPress or French press"),
@@ -312,7 +317,7 @@ class Freshness(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Coffee bean freshness for espresso (days off roast)", annotations=READ_ONLY)
+@server.tool(title="Coffee bean freshness for espresso (days off roast)", annotations=_ro("Coffee bean freshness for espresso (days off roast)"))
 def check_bean_freshness(
     roast_level: Literal["light", "medium", "dark"] = "medium",
     roast_date: date | None = Field(None, description="Roast date on the bag, YYYY-MM-DD"),
